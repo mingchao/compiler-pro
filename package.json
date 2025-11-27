@@ -1,0 +1,44 @@
+{
+  "name": "fl-compiler-pro",
+  "displayName": "Compiler Pro",
+  "description": "Compile Vue files to JS and extract Less styles to CSS",
+  "version": "1.0.0",
+  "publisher": "fl-compiler",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:vue",
+    "*"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": []
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npx -y @vscode/vsce package"
+  },
+  "dependencies": {
+    "vue-template-compiler": "2.7.14",
+    "less": "^4.2.0",
+    "terser": "^5.19.0",
+    "@babel/core": "^7.23.0",
+    "@babel/preset-env": "^7.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.60.0",
+    "@types/less": "^3.0.0",
+    "@vscode/vsce": "^2.22.0",
+    "typescript": "^4.9.0"
+  }
+}
+
